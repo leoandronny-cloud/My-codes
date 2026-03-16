@@ -1,0 +1,72 @@
+import tkinter as tk
+
+# Function to handle button clicks
+def click_button(value):
+    current = entry.get()
+    entry.delete(0, tk.END)
+    entry.insert(0, current + str(value))
+
+# Function to clear the display
+def clear():
+    entry.delete(0, tk.END)
+
+# Function to evaluate the expression
+def calculate():
+    try:
+        result = eval(entry.get())
+        entry.delete(0, tk.END)
+        entry.insert(0, str(result))
+    except:
+        entry.delete(0, tk.END)
+        entry.insert(0, "Error")
+
+# Create main application window
+root = tk.Tk()
+root.title("Smartphone Calculator")
+root.geometry("350x500")  # Default size; user can resize
+root.minsize(300, 400)    # Minimum size
+root.config(bg='white')
+
+# Centering the window on the screen
+screen_width = root.winfo_screenwidth()
+screen_height = root.winfo_screenheight()
+window_width = 350
+window_height = 500
+x_cordinate = int((screen_width/2) - (window_width/2))
+y_cordinate = int((screen_height/2) - (window_height/2))
+root.geometry(f"{window_width}x{window_height}+{x_cordinate}+{y_cordinate}")
+
+# Entry widget for display
+entry = tk.Entry(root, width=20, font=('Arial', 24), bd=2, relief='ridge', justify='right')
+entry.pack(padx=10, pady=10, fill='x')
+
+# Frame for buttons to allow easy centering
+button_frame = tk.Frame(root, bg='white')
+button_frame.pack(expand=True)
+
+# Define the button labels and positions
+buttons = [
+    ('C', 1, 0), ('/', 1, 1), ('*', 1, 2), ('-', 1, 3),
+    ('7', 2, 0), ('8', 2, 1), ('9', 2, 2), ('+', 2, 3),
+    ('4', 3, 0), ('5', 3, 1), ('6', 3, 2), ('=', 3, 3, 2),  # '=' spans 2 columns
+    ('1', 4, 0), ('2', 4, 1), ('3', 4, 2),
+    ('0', 5, 0), ('.', 5, 1),
+]
+
+# Create buttons dynamically inside the frame
+for item in buttons:
+    text, row, col, colspan = (item + (1,))[:4]  # default colspan=1
+    if text == '':
+        continue
+    if text == '=':
+        btn = tk.Button(button_frame, text=text, width=10, height=2, bg='lightblue', command=calculate)
+        btn.grid(row=row, column=col, columnspan=colspan, padx=5, pady=5)
+    elif text == 'C':
+        btn = tk.Button(button_frame, text=text, width=10, height=2, bg='lightcoral', command=clear)
+        btn.grid(row=row, column=col, padx=5, pady=5)
+    else:
+        btn = tk.Button(button_frame, text=text, width=5, height=2, command=lambda t=text: click_button(t))
+        btn.grid(row=row, column=col, padx=5, pady=5)
+
+# Run the GUI loop
+root.mainloop()
